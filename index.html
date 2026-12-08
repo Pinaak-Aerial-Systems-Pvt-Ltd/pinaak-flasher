@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site's own files run; only GitHub's API and its file storage are contacted. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://*.blob.core.windows.net https://*.actions.githubusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>PINAAK Flasher</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark"></span>PINAAK <small>Flasher</small></div>
+    <div id="who" class="who"></div>
+  </header>
+
+  <main>
+    <section id="signin" class="card">
+      <h2><span class="step">1</span> Sign in to GitHub</h2>
+      <p class="note">Paste a <b>fine-grained token</b> for the firmware repository only, with <b>Actions: Read and write</b>
+        and <b>Contents: Read</b>. It stays in this browser and is sent only to GitHub. Never paste your GitHub password.</p>
+      <div class="row">
+        <label class="grow">Token <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+        <label>Firmware repository <input id="repo" type="text" spellcheck="false"></label>
+      </div>
+      <div class="row">
+        <label class="check"><input id="remember" type="checkbox"> Remember on this computer</label>
+        <span class="grow"></span>
+        <button id="forget" class="ghost" hidden>Forget token</button>
+        <button id="signinButton" class="primary">Sign in</button>
+      </div>
+      <p id="signinStatus" class="status"></p>
+    </section>
+
+    <section id="buildCard" class="card" hidden>
+      <h2><span class="step">2</span> What to flash</h2>
+      <div id="devices" class="tiles"></div>
+      <div id="buildOptions" class="options"></div>
+      <div class="row">
+        <p id="buildStatus" class="status grow"></p>
+        <button id="buildButton" class="primary" hidden>Build on GitHub</button>
+      </div>
+      <div id="progress" class="steps" hidden></div>
+    </section>
+
+    <section id="settingsCard" class="card" hidden>
+      <h2><span class="step">3</span> Settings written when flashing</h2>
+      <p class="note">No new build needed: these are written into the image just before it is flashed.</p>
+      <div id="flashOptions" class="options"></div>
+    </section>
+
+    <section id="flashCard" class="card" hidden>
+      <h2><span class="step">4</span> Flash</h2>
+      <p class="warn">Bench only: propellers off. The radio link stops while a module is flashed.</p>
+      <div id="flashTargets"></div>
+      <pre id="log" class="log" hidden></pre>
+    </section>
+  </main>
+
+  <footer>PINAAK Aerial Systems · firmware from the private <span id="footerRepo"></span> repository · flashing with
+    Espressif esptool-js (Apache-2.0) · unzip with fflate (MIT)</footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
